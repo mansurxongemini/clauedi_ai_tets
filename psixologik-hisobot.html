@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Психологический анализ · Сборник «Семейные драмы»</title>
+<style>
+  :root{
+    --bg:#eef1f8; --panel:#ffffff; --ink:#1d2440; --muted:#6b7390;
+    --navy:#1f2a52; --teal:#2a9d8f; --violet:#6c5ce7;
+    --coral:#e76f51; --amber:#e9b949; --rose:#d65a7e; --green:#3aa66b;
+    --line:#e4e8f2; --soft:#f6f8fd;
+    --sh:0 10px 30px rgba(31,42,82,.08); --sh2:0 4px 14px rgba(31,42,82,.06);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  .serif{font-family:Georgia,"Times New Roman",serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  a{color:inherit;text-decoration:none}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:linear-gradient(135deg,#1f2a52 0%,#39306e 55%,#5b3a7e 100%);
+    color:#fff;padding:78px 0 64px;position:relative;overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;
+    background:radial-gradient(circle,rgba(108,92,231,.45),transparent 65%);border-radius:50%;
+  }
+  .hero::before{
+    content:"";position:absolute;left:-90px;bottom:-140px;width:360px;height:360px;
+    background:radial-gradient(circle,rgba(42,157,143,.35),transparent 65%);border-radius:50%;
+  }
+  .hero .wrap{position:relative;z-index:2}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.22);padding:7px 15px;border-radius:100px;
+    font-size:13px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:22px;backdrop-filter:blur(4px);
+  }
+  .hero h1{font-size:clamp(30px,5vw,52px);line-height:1.1;font-weight:700;letter-spacing:-.01em}
+  .hero h1 .accent{color:#c8b8ff}
+  .hero p.lead{margin-top:18px;font-size:clamp(16px,2.2vw,20px);color:#d9def0;max-width:680px}
+
+  .hero-meta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+  .hero-meta .chip{
+    background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);
+    border-radius:12px;padding:12px 16px;backdrop-filter:blur(4px);
+  }
+  .hero-meta .chip b{display:block;font-size:22px}
+  .hero-meta .chip span{font-size:12.5px;color:#c7cdef;letter-spacing:.03em}
+
+  /* ---------- NAV ---------- */
+  nav.toc{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.85);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding:11px 22px}
+  nav.toc a{font-size:13.5px;color:var(--muted);padding:7px 13px;border-radius:9px;white-space:nowrap;font-weight:500}
+  nav.toc a:hover{background:var(--soft);color:var(--navy)}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:56px 0}
+  .sec-tag{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--violet);font-weight:700}
+  .sec-title{font-size:clamp(24px,3.4vw,34px);margin:8px 0 6px;font-weight:700;letter-spacing:-.01em}
+  .sec-sub{color:var(--muted);max-width:760px;font-size:16px}
+  .divider{height:1px;background:var(--line);margin:0}
+
+  /* cards grid */
+  .grid{display:grid;gap:18px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:860px){.g2,.g3,.g4{grid-template-columns:1fr}}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--sh2)}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--sh2);position:relative;overflow:hidden}
+  .stat .num{font-size:38px;font-weight:800;line-height:1;letter-spacing:-.02em}
+  .stat .lbl{color:var(--muted);font-size:14px;margin-top:8px}
+  .stat .bar-accent{position:absolute;left:0;top:0;width:5px;height:100%}
+
+  /* ---------- BAR CHART ---------- */
+  .barrow{margin:16px 0}
+  .barrow .bhead{display:flex;justify-content:space-between;font-size:14.5px;margin-bottom:6px}
+  .barrow .bhead b{color:var(--navy)}
+  .track{background:var(--soft);border-radius:100px;height:14px;overflow:hidden;border:1px solid var(--line)}
+  .fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--violet),var(--teal))}
+
+  /* ---------- DONUT ---------- */
+  .donut-wrap{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+  .legend{list-style:none;display:flex;flex-direction:column;gap:12px}
+  .legend li{display:flex;align-items:flex-start;gap:10px;font-size:14.5px}
+  .legend .dot{width:14px;height:14px;border-radius:4px;margin-top:4px;flex:none}
+  .legend b{display:block}
+  .legend small{color:var(--muted)}
+
+  /* ---------- HEATMAP ---------- */
+  .heat{width:100%;border-collapse:separate;border-spacing:4px;font-size:13px}
+  .heat th{font-weight:600;color:var(--muted);padding:6px;text-align:center;font-size:12px}
+  .heat td.lbl{text-align:left;color:var(--navy);font-weight:600;width:210px;font-size:13px}
+  .heat td.cell{width:42px;height:38px;border-radius:8px;text-align:center;color:#fff;font-weight:700}
+  .h0{background:#eef1f8;color:#c2c8da}
+  .h1{background:#bfe3dd}.h2{background:#5cc0b2}.h3{background:#1f7d70}
+  .heat .h1,.heat .h2{color:#10463f}
+  .heat-note{font-size:13px;color:var(--muted);margin-top:12px}
+
+  /* ---------- KARPMAN ---------- */
+  .tri-wrap{display:flex;gap:26px;flex-wrap:wrap;align-items:center}
+  .roles{display:flex;flex-direction:column;gap:12px;flex:1;min-width:260px}
+  .role{border-radius:13px;padding:15px 17px;border-left:5px solid}
+  .role h4{font-size:16px;margin-bottom:3px}
+  .role p{font-size:13.5px;color:var(--muted)}
+  .role.v{background:#fdf0ec;border-color:var(--coral)}
+  .role.p{background:#fbeef3;border-color:var(--rose)}
+  .role.r{background:#eef6f0;border-color:var(--green)}
+
+  /* ---------- CASE CARDS ---------- */
+  .case{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:0;box-shadow:var(--sh);overflow:hidden;margin-bottom:22px}
+  .case-head{display:flex;align-items:flex-start;gap:16px;padding:22px 24px;border-bottom:1px solid var(--line)}
+  .case-no{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:19px;color:#fff;background:linear-gradient(135deg,var(--navy),var(--violet))}
+  .case-head h3{font-size:19px;line-height:1.3}
+  .case-head .ttl-ru{color:var(--muted);font-size:13.5px;margin-top:2px}
+  .case-body{padding:20px 24px}
+  .case-body h5{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--violet);margin:16px 0 7px}
+  .case-body h5:first-child{margin-top:0}
+  .case-body p{font-size:15px;margin-bottom:6px}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+  .tag{font-size:12.5px;padding:5px 11px;border-radius:100px;background:var(--soft);border:1px solid var(--line);color:var(--navy);font-weight:500}
+  .tag.warn{background:#fdeee9;border-color:#f6c9b8;color:#b8431f}
+  .tag.good{background:#eaf6ef;border-color:#bfe3cc;color:#1d6e42}
+
+  .verdict{display:flex;align-items:center;gap:12px;margin-top:18px;padding:13px 15px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
+  .verdict .ico{font-size:20px}
+  .verdict .meter{flex:1;height:9px;background:#e7ebf5;border-radius:100px;overflow:hidden}
+  .verdict .meter i{display:block;height:100%;border-radius:100px}
+  .verdict .score{font-weight:800;font-size:14px;white-space:nowrap}
+
+  /* ---------- MECHANISMS ---------- */
+  .mech{border-radius:14px;padding:18px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--sh2)}
+  .mech .mh{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+  .mech .mh .mi{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:17px;background:var(--soft)}
+  .mech h4{font-size:15.5px}
+  .mech p{font-size:13.5px;color:var(--muted)}
+  .mech .where{font-size:12px;color:var(--violet);margin-top:8px;font-weight:600}
+
+  /* ---------- INSIGHT / CONCLUSION ---------- */
+  .quote{border-left:4px solid var(--violet);padding:6px 0 6px 20px;font-style:italic;color:var(--navy);font-size:17px;margin:14px 0}
+  .concl{background:linear-gradient(135deg,#1f2a52,#3a2f63);color:#eef0fa;border-radius:18px;padding:30px}
+  .concl h3{color:#fff;font-size:22px;margin-bottom:14px}
+  .concl ul{list-style:none;display:flex;flex-direction:column;gap:13px}
+  .concl li{display:flex;gap:12px;font-size:15px;color:#dfe3f4}
+  .concl li .n{flex:none;width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:13px;font-weight:700}
+
+  .disc{background:#fff6ed;border:1px solid #f3d9b9;border-radius:14px;padding:18px 20px;font-size:13.5px;color:#7a5320;display:flex;gap:12px}
+  .disc .ico{font-size:20px;flex:none}
+
+  footer{background:var(--navy);color:#aab2d6;padding:34px 0;font-size:13.5px;text-align:center}
+  footer b{color:#fff}
+
+  .pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .pill{font-size:13px;padding:6px 13px;border-radius:100px;background:var(--soft);border:1px solid var(--line);font-weight:500}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:.6s cubic-bezier(.2,.7,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">🧠 Психологический разбор · клинический взгляд</span>
+    <h1 class="serif">Анатомия <span class="accent">семейных драм</span><br>Психологический анализ сборника</h1>
+    <p class="lead">Разбор 10 рассказов о любви, власти и границах: какие психологические механизмы движут героями, где проходит черта между заботой и контролем, и почему одни истории заканчиваются исцелением, а другие — трагедией.</p>
+    <div class="hero-meta">
+      <div class="chip"><b>10</b><span>историй-кейсов</span></div>
+      <div class="chip"><b>8</b><span>сквозных тем</span></div>
+      <div class="chip"><b>7</b><span>защитных механизмов</span></div>
+      <div class="chip"><b>30+</b><span>персонажей</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== NAV ===================== -->
+<nav class="toc">
+  <div class="wrap">
+    <a href="#summary">Резюме</a>
+    <a href="#themes">Сквозные темы</a>
+    <a href="#outcomes">Исходы</a>
+    <a href="#heat">Карта тем</a>
+    <a href="#karpman">Треугольник</a>
+    <a href="#cases">Разбор историй</a>
+    <a href="#mech">Механизмы защиты</a>
+    <a href="#concl">Выводы психолога</a>
+  </div>
+</nav>
+
+<!-- ===================== SUMMARY ===================== -->
+<section id="summary" class="reveal">
+  <div class="wrap">
+    <span class="sec-tag">Резюме</span>
+    <h2 class="sec-title serif">О чём этот сборник с точки зрения психологии</h2>
+    <p class="sec-sub">Все десять историй вращаются вокруг одного ядра — <b>борьбы за психологические границы</b>. Кто-то их защищает (Варя, Таня, Юля, Наталья), кто-то теряет (Евгения, Илья), а кто-то нарушает чужие (Николай, свекрови, Света). Это не «случайные» сюжеты, а узнаваемая карта дисфункциональных и здоровых семейных сценариев.</p>
+
+    <div class="grid g4" style="margin-top:26px">
+      <div class="stat"><span class="bar-accent" style="background:var(--teal)"></span><div class="num" style="color:var(--teal)">7/10</div><div class="lbl">историй с темой <b>здоровых границ</b> или роста</div></div>
+      <div class="stat"><span class="bar-accent" style="background:var(--coral)"></span><div class="num" style="color:var(--coral)">6/10</div><div class="lbl">с <b>манипуляцией</b> и токсичной фигурой власти</div></div>
+      <div class="stat"><span class="bar-accent" style="background:var(--violet)"></span><div class="num" style="color:var(--violet)">4/10</div><div class="lbl">с явной <b>созависимостью</b> / слиянием</div></div>
+      <div class="stat"><span class="bar-accent" style="background:var(--rose)"></span><div class="num" style="color:var(--rose)">3/10</div><div class="lbl">с выраженными <b>нарциссическими</b> чертами</div></div>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <h5 style="font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--violet);margin-bottom:8px">Главный психологический вывод</h5>
+      <p class="quote serif">«Конфликт в каждой истории — не про "плохого" и "хорошего", а про <b>зрелость границ</b>. Драма начинается там, где сочувствие путают с обязанностью, любовь — с контролем, а семью — с правом распоряжаться другим человеком».</p>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ===================== THEMES BAR CHART ===================== -->
+<section id="themes" class="reveal">
+  <div class="wrap">
+    <span class="sec-tag">Сквозные темы</span>
+    <h2 class="sec-title serif">Какие мотивы повторяются чаще всего</h2>
+    <p class="sec-sub">Частота психологических тем по всем 10 рассказам. Видно, что доминируют две силы — <b>токсичный контроль</b> и <b>стремление к автономии</b>. Сборник буквально построен на их столкновении.</p>
+
+    <div class="card" style="margin-top:24px">
+      <div class="barrow"><div class="bhead"><b>Манипуляция и контроль</b><span>6 / 10</span></div><div class="track"><div class="fill" data-w="60"></div></div></div>
+      <div class="barrow"><div class="bhead"><b>Токсичная фигура власти (свекровь / родитель)</b><span>6 / 10</span></div><div class="track"><div class="fill" data-w="60"></div></div></div>
+      <div class="barrow"><div class="bhead"><b>Самоопределение и посттравматический рост</b><span>6 / 10</span></div><div class="track"><div class="fill" data-w="60"></div></div></div>
+      <div class="barrow"><div class="bhead"><b>Здоровые границы и ассертивность</b><span>5 / 10</span></div><div class="track"><div class="fill" data-w="50"></div></div></div>
+      <div class="barrow"><div class="bhead"><b>Нарциссические черты</b><span>5 / 10</span></div><div class="track"><div class="fill" data-w="50"></div></div></div>
+      <div class="barrow"><div class="bhead"><b>Созависимость и эмоциональное слияние</b><span>4 / 10</span></div><div class="track"><div class="fill" data-w="40"></div></div></div>
+      <div class="barrow"><div class="bhead"><b>Измена и предательство</b><span>4 / 10</span></div><div class="track"><div class="fill" data-w="40"></div></div></div>
+      <div class="barrow"><div class="bhead"><b>Финансовое насилие / давление</b><span>3 / 10</span></div><div class="track"><div class="fill" data-w="30"></div></div></div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ===================== OUTCOMES DONUT ===================== -->
+<section id="outcomes" class="reveal">
+  <div class="wrap">
+    <span class="sec-tag">Исходы</span>
+    <h2 class="sec-title serif">Как разрешаются конфликты</h2>
+    <p class="sec-sub">Важная деталь: в большинстве историй кризис разрешается не «волшебством», а <b>осознанным выбором героя</b> — поставить границу, уйти, переоценить ценности. Внешнее спасение приходит лишь там, где жертвы беспомощны (дети).</p>
+
+    <div class="card donut-wrap" style="margin-top:24px">
+      <svg width="200" height="200" viewBox="0 0 200 200" aria-label="Диаграмма исходов">
+        <circle cx="100" cy="100" r="80" fill="none" stroke="#eef1f8" stroke-width="30"/>
+        <circle cx="100" cy="100" r="80" fill="none" stroke="#2a9d8f" stroke-width="30"
+          stroke-dasharray="351.9 502.6" stroke-dashoffset="0" transform="rotate(-90 100 100)"/>
+        <circle cx="100" cy="100" r="80" fill="none" stroke="#6c5ce7" stroke-width="30"
+          stroke-dasharray="100.5 502.6" stroke-dashoffset="-351.9" transform="rotate(-90 100 100)"/>
+        <circle cx="100" cy="100" r="80" fill="none" stroke="#e76f51" stroke-width="30"
+          stroke-dasharray="50.3 502.6" stroke-dashoffset="-452.4" transform="rotate(-90 100 100)"/>
+        <text x="100" y="94" text-anchor="middle" font-size="30" font-weight="800" fill="#1f2a52">70%</text>
+        <text x="100" y="116" text-anchor="middle" font-size="12" fill="#6b7390">здоровый выбор</text>
+      </svg>
+      <ul class="legend">
+        <li><span class="dot" style="background:#2a9d8f"></span><div><b>Здоровое разрешение через границы и рост — 70%</b><small>Рассказы 4, 5, 6, 7, 8, 9, 10. Героиня ставит границу, уходит из токсичной системы или переоценивает жизнь.</small></div></li>
+        <li><span class="dot" style="background:#6c5ce7"></span><div><b>Внешнее спасение — 20%</b><small>Рассказы 2, 3. Жертвы (дети) не могут защититься сами — вмешиваются соседи, закон, суд.</small></div></li>
+        <li><span class="dot" style="background:#e76f51"></span><div><b>Разрешение «по воле случая» — 10%</b><small>Рассказ 1. Счастливый финал во многом обусловлен везением, а не работой над отношениями.</small></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ===================== HEATMAP ===================== -->
+<section id="heat" class="reveal">
+  <div class="wrap">
+    <span class="sec-tag">Карта тем</span>
+    <h2 class="sec-title serif">Интенсивность мотивов по историям</h2>
+    <p class="sec-sub">Тепловая карта: насколько сильно каждая тема выражена в конкретном рассказе. Чем темнее клетка, тем мощнее звучит мотив. Рассказы 2 и 9 — самые «плотные» по дисфункции; 5 и 10 — самые «исцеляющие».</p>
+
+    <div class="card" style="margin-top:24px;overflow-x:auto">
+      <table class="heat">
+        <tr>
+          <th class="lbl"></th>
+          <th>Р1</th><th>Р2</th><th>Р3</th><th>Р4</th><th>Р5</th><th>Р6</th><th>Р7</th><th>Р8</th><th>Р9</th><th>Р10</th>
+        </tr>
+        <tr><td class="lbl">Манипуляция / контроль</td>
+          <td class="cell h1">1</td><td class="cell h3">3</td><td class="cell h3">3</td><td class="cell h2">2</td><td class="cell h0">·</td><td class="cell h1">1</td><td class="cell h1">1</td><td class="cell h3">3</td><td class="cell h3">3</td><td class="cell h1">1</td></tr>
+        <tr><td class="lbl">Созависимость / слияние</td>
+          <td class="cell h3">3</td><td class="cell h3">3</td><td class="cell h0">·</td><td class="cell h1">1</td><td class="cell h0">·</td><td class="cell h0">·</td><td class="cell h0">·</td><td class="cell h0">·</td><td class="cell h3">3</td><td class="cell h1">1</td></tr>
+        <tr><td class="lbl">Нарциссические черты</td>
+          <td class="cell h1">1</td><td class="cell h3">3</td><td class="cell h3">3</td><td class="cell h0">·</td><td class="cell h0">·</td><td class="cell h2">2</td><td class="cell h2">2</td><td class="cell h1">1</td><td class="cell h3">3</td><td class="cell h1">1</td></tr>
+        <tr><td class="lbl">Финансовое давление</td>
+          <td class="cell h0">·</td><td class="cell h0">·</td><td class="cell h0">·</td><td class="cell h3">3</td><td class="cell h0">·</td><td class="cell h0">·</td><td class="cell h1">1</td><td class="cell h3">3</td><td class="cell h3">3</td><td class="cell h0">·</td></tr>
+        <tr><td class="lbl">Здоровые границы</td>
+          <td class="cell h1">1</td><td class="cell h0">·</td><td class="cell h1">1</td><td class="cell h3">3</td><td class="cell h2">2</td><td class="cell h2">2</td><td class="cell h3">3</td><td class="cell h3">3</td><td class="cell h3">3</td><td class="cell h3">3</td></tr>
+        <tr><td class="lbl">Рост / исцеление</td>
+          <td class="cell h2">2</td><td class="cell h0">·</td><td class="cell h0">·</td><td class="cell h2">2</td><td class="cell h3">3</td><td class="cell h2">2</td><td class="cell h3">3</td><td class="cell h3">3</td><td class="cell h3">3</td><td class="cell h3">3</td></tr>
+      </table>
+      <p class="heat-note">Шкала: <span style="color:#1f7d70;font-weight:700">3 — доминирует</span> · <span style="color:#5cc0b2;font-weight:700">2 — выражено</span> · <span style="color:#10463f;font-weight:700">1 — присутствует</span> · · — отсутствует.</p>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ===================== KARPMAN ===================== -->
+<section id="karpman" class="reveal">
+  <div class="wrap">
+    <span class="sec-tag">Модель</span>
+    <h2 class="sec-title serif">Треугольник Карпмана в действии</h2>
+    <p class="sec-sub">Многие конфликты сборника — классический «драматический треугольник»: <b>Жертва — Преследователь — Спасатель</b>. Роли по кругу меняются, а выход из игры всегда один: отказ играть роль (как делают Варя и Таня).</p>
+
+    <div class="card tri-wrap" style="margin-top:24px">
+      <svg width="260" height="220" viewBox="0 0 260 220" aria-label="Треугольник Карпмана">
+        <polygon points="130,24 36,186 224,186" fill="none" stroke="#dfe4f1" stroke-width="2"/>
+        <circle cx="130" cy="24" r="30" fill="#fbeef3" stroke="#d65a7e" stroke-width="2"/>
+        <text x="130" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#b03a5e">Пресле-</text>
+        <text x="130" y="33" text-anchor="middle" font-size="11" font-weight="700" fill="#b03a5e">дователь</text>
+        <circle cx="36" cy="186" r="30" fill="#fdf0ec" stroke="#e76f51" stroke-width="2"/>
+        <text x="36" y="190" text-anchor="middle" font-size="12" font-weight="700" fill="#b8431f">Жертва</text>
+        <circle cx="224" cy="186" r="30" fill="#eef6f0" stroke="#3aa66b" stroke-width="2"/>
+        <text x="224" y="183" text-anchor="middle" font-size="11" font-weight="700" fill="#1d6e42">Спаса-</text>
+        <text x="224" y="196" text-anchor="middle" font-size="11" font-weight="700" fill="#1d6e42">тель</text>
+      </svg>
+      <div class="roles">
+        <div class="role p"><h4>🎭 Преследователь</h4><p>Свекровь Иветта (Р9), Николай (Р2), Павел (Р8), бабушка (Р3) — давят, обвиняют, требуют, обесценивают.</p></div>
+        <div class="role v"><h4>😢 Жертва</h4><p>Милана (Р4) и свекрови мастерски играют «беспомощность» («я на улице останусь», «я старый человек»), чтобы получить ресурс.</p></div>
+        <div class="role r"><h4>🦸 Спасатель</h4><p>Леня (Р4) и Илья (Р9) спасают родню за счёт партнёра. Выход даёт тот, кто, как Варя, говорит: «жалость — плохой советник».</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ===================== CASES ===================== -->
+<section id="cases">
+  <div class="wrap">
+    <span class="sec-tag">Разбор историй</span>
+    <h2 class="sec-title serif">10 кейсов глазами психолога</h2>
+    <p class="sec-sub">Для каждого рассказа: краткая фабула, психология ключевых героев, работающие защитные механизмы и «диагноз отношений». Шкала внизу карточки — индекс психологического здоровья финала.</p>
+  </div>
+
+  <div class="wrap" style="margin-top:26px">
+
+  <!-- CASE 1 -->
+  <div class="case reveal">
+    <div class="case-head">
+      <div class="case-no">1</div>
+      <div><h3>«Он женат, а ты — безответная»</h3>
+      <div class="ttl-ru">Надя (40) · мать Анна Васильевна · женатый Анатолий</div></div>
+    </div>
+    <div class="case-body">
+      <h5>Фабула</h5>
+      <p>Сорокалетняя Надя живёт с матерью и влюбляется в женатого Анатолия. Мать осуждает, ссылаясь на прошлый похожий опыт дочери. Толя разводится, женится на Наде; у пары рождается ребёнок — хотя Толя считал себя бесплодным (бывшая жена обманула его).</p>
+      <h5>Психология героев</h5>
+      <p><b>Надя — тревожный тип привязанности.</b> Её тянет к недоступному мужчине, и это <i>повторение сценария</i> (история с Игорем). Внутренний голос против голоса матери — это конфликт сепарации, незавершённое отделение от родителя в 40 лет.</p>
+      <p><b>Мать</b> контролирует через тревогу и «жизненные уроки», проецируя на дочь собственный неудачный брак. <b>Валентина</b> (бывшая жена Толи) удерживает мужа ложью и жалостью — манипуляция через мнимую болезнь.</p>
+      <h5>Динамика и защиты</h5>
+      <div class="tags">
+        <span class="tag">Эмоциональное слияние мать–дочь</span>
+        <span class="tag">Повторение сценария</span>
+        <span class="tag">Рационализация («они давно чужие»)</span>
+        <span class="tag">Проекция матери</span>
+      </div>
+      <h5>Диагноз отношений</h5>
+      <p>Сепарационный конфликт + тревожная привязанность. Здоровый шаг — Надя всё-таки доверилась себе, а не страху матери. Но финал во многом «спасён» удачей, а не проработкой.</p>
+      <div class="verdict">
+        <span class="ico">🌤️</span>
+        <div class="meter"><i style="width:65%;background:linear-gradient(90deg,#e9b949,#3aa66b)"></i></div>
+        <span class="score">Индекс здоровья 6.5/10</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 2 -->
+  <div class="case reveal">
+    <div class="case-head">
+      <div class="case-no" style="background:linear-gradient(135deg,#7a1f1f,#c0392b)">2</div>
+      <div><h3>«Никто не узнает»</h3>
+      <div class="ttl-ru">Николай · Евгения · двое сыновей в подвале</div></div>
+    </div>
+    <div class="case-body">
+      <div class="disc" style="margin-bottom:16px"><span class="ico">⚠️</span><div><b>Тема жестокого обращения с детьми.</b> Самая тяжёлая история сборника. Телефон доверия для детей и взрослых в РФ: <b>8-800-2000-122</b> (бесплатно, анонимно).</div></div>
+      <h5>Фабула</h5>
+      <p>Отец прячет двоих сыновей с врождённой особенностью в подвале, скрывая их от соседей. Мать подчиняется и оправдывает мужа. Детей случайно обнаруживает соседский мальчик; их спасают, отца задерживают.</p>
+      <h5>Психология героев</h5>
+      <p><b>Николай — нарциссическая защита от стыда.</b> Дети с особенностью переживаются им как удар по образу «полноценного мужика». Отсюда дегуманизация, изоляция, насилие — ребёнок становится не личностью, а «позором», угрозой самооценке.</p>
+      <p><b>Евгения — тяжёлая созависимость.</b> Выросшая в детдоме, она с дефицитом привязанности сделала мужа «центром Вселенной» — даже выше детей. Отрицание, оправдание абьюзера и выученная беспомощность — учебниковая картина.</p>
+      <p><b>Дед</b> — источник трансгенерационной передачи стыда и нарциссизма («это твои гены»).</p>
+      <h5>Динамика и защиты</h5>
+      <div class="tags">
+        <span class="tag warn">Нарциссический абьюз</span>
+        <span class="tag warn">Созависимое соучастие</span>
+        <span class="tag warn">Отрицание</span>
+        <span class="tag warn">Дегуманизация</span>
+        <span class="tag warn">Травма развития у детей</span>
+      </div>
+      <h5>Диагноз отношений</h5>
+      <p>Семейная система, организованная вокруг стыда абьюзера. Спасение приходит только извне — сами участники к выходу не способны. Дети получают комплексную травму.</p>
+      <div class="verdict">
+        <span class="ico">⛈️</span>
+        <div class="meter"><i style="width:12%;background:linear-gradient(90deg,#c0392b,#e76f51)"></i></div>
+        <span class="score">Индекс здоровья 1.2/10</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 3 -->
+  <div class="case reveal">
+    <div class="case-head">
+      <div class="case-no" style="background:linear-gradient(135deg,#7a1f1f,#c0392b)">3</div>
+      <div><h3>«Когда вера разделяет семью»</h3>
+      <div class="ttl-ru">Бабушка Елена Петровна · дочь Анна · внуки</div></div>
+    </div>
+    <div class="case-body">
+      <h5>Фабула</h5>
+      <p>Бабушка через суд требует общения с внуками — но только с двумя старшими мальчиками, игнорируя младшую внучку, рождённую в мусульманском браке. После визитов к бабушке дети возвращаются агрессивными.</p>
+      <h5>Психология героев</h5>
+      <p><b>Условная (избирательная) любовь.</b> Деление внуков на «правильных» и «неправильных» — это <i>расщепление</i>: мир делится на чёрное и белое. Любовь становится инструментом наказания дочери за «неправильный» выбор.</p>
+      <p>Главная боль детей — <b>родительское отчуждение</b> (parental alienation): бабушка подрывает авторитет матери. Старший мальчик с особенностями развития особенно уязвим к манипуляции.</p>
+      <h5>Динамика и защиты</h5>
+      <div class="tags">
+        <span class="tag warn">Условная любовь</span>
+        <span class="tag warn">Расщепление</span>
+        <span class="tag warn">Родительское отчуждение</span>
+        <span class="tag">Контроль под видом заботы</span>
+      </div>
+      <h5>Диагноз отношений</h5>
+      <p>Ригидная фигура власти инструментализирует детей. Религиозная нетерпимость — лишь фасад глубинной потребности контролировать и наказывать. Суд (апелляция) ограничивает контакт ради интересов детей.</p>
+      <div class="verdict">
+        <span class="ico">🌥️</span>
+        <div class="meter"><i style="width:35%;background:linear-gradient(90deg,#e76f51,#e9b949)"></i></div>
+        <span class="score">Индекс здоровья 3.5/10</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 4 -->
+  <div class="case reveal">
+    <div class="case-head">
+      <div class="case-no" style="background:linear-gradient(135deg,#1d6e42,#2a9d8f)">4</div>
+      <div><h3>«Как я отучила золовку решать проблемы за наш счёт»</h3>
+      <div class="ttl-ru">Варя (бухгалтер) · муж Леня · золовка Милана · свекровь</div></div>
+    </div>
+    <div class="case-body">
+      <h5>Фабула</h5>
+      <p>Пара закрыла ипотеку. Золовка Милана просит оформить новый кредит на них, а жить будет она. Варя спокойно и аргументированно отказывает. Свекровь давит по телефону — Варя предлагает ей заложить собственную квартиру, и давление мгновенно стихает.</p>
+      <h5>Психология героев</h5>
+      <p><b>Варя — образец ассертивных границ.</b> Она отделяет сочувствие от ответственности и не поддаётся ни лести, ни вине, ни слезам. Её реплика «жалость — плохой финансовый советник» — суть здоровой сепарации.</p>
+      <p><b>Милана</b> — «вечная жертва» с манипулятивным репертуаром (обаяние → обида → обвинение «жадная»). <b>Леня</b> — избегающий конфликта Спасатель, на автомате защищающий младшую сестру.</p>
+      <h5>Динамика и защиты</h5>
+      <div class="tags">
+        <span class="tag good">Здоровые границы</span>
+        <span class="tag">Треугольник Карпмана</span>
+        <span class="tag warn">Манипуляция чувством вины</span>
+        <span class="tag warn">Финансовое давление</span>
+      </div>
+      <h5>Диагноз отношений</h5>
+      <p>Попытка втянуть пару в драматический треугольник проваливается, потому что один человек отказывается играть роль. Учебный пример того, как ставить границу без агрессии.</p>
+      <div class="verdict">
+        <span class="ico">☀️</span>
+        <div class="meter"><i style="width:85%;background:linear-gradient(90deg,#3aa66b,#2a9d8f)"></i></div>
+        <span class="score">Индекс здоровья 8.5/10</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 5 -->
+  <div class="case reveal">
+    <div class="case-head">
+      <div class="case-no" style="background:linear-gradient(135deg,#1d6e42,#2a9d8f)">5</div>
+      <div><h3>«Ранний звонок мужу»</h3>
+      <div class="ttl-ru">Вера (45) · муж Фёдор · подруга Алина</div></div>
+    </div>
+    <div class="case-body">
+      <h5>Фабула</h5>
+      <p>Вера собирается на рискованную омолаживающую процедуру. Ей снится «сон-предупреждение», где она погибает, а муж и подруга в горе. Проснувшись, Вера отменяет процедуру и переоценивает свою жизнь.</p>
+      <h5>Психология героев</h5>
+      <p><b>Тревога старения и потребность во внешнем подтверждении.</b> Вера ищет ценность во внешности, рискуя здоровьем. <b>Проекция:</b> она приписывает подруге Алине зависть и попытку увести мужа — хотя Алина искренне о ней заботится. Подозрение — это вынесенная вовне собственная тревога.</p>
+      <p><b>Сон как работа психики.</b> Кошмар проигрывает вытесненный страх смерти и потери — и приводит к <i>инсайту</i>: «от добра добра не ищут».</p>
+      <h5>Динамика и защиты</h5>
+      <div class="tags">
+        <span class="tag">Тревога старения</span>
+        <span class="tag warn">Проекция на подругу</span>
+        <span class="tag good">Инсайт и переоценка ценностей</span>
+      </div>
+      <h5>Диагноз отношений</h5>
+      <p>Внутренний конфликт «принять себя vs гнаться за молодостью» разрешается в пользу принятия. Героиня восстанавливает близость с мужем и дружбу — здоровая интеграция.</p>
+      <div class="verdict">
+        <span class="ico">☀️</span>
+        <div class="meter"><i style="width:80%;background:linear-gradient(90deg,#3aa66b,#2a9d8f)"></i></div>
+        <span class="score">Индекс здоровья 8.0/10</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 6 -->
+  <div class="case reveal">
+    <div class="case-head">
+      <div class="case-no" style="background:linear-gradient(135deg,#3a2f63,#6c5ce7)">6</div>
+      <div><h3>«Брак — не приговор»</h3>
+      <div class="ttl-ru">Света · коллега Оля · женатый Дмитрий</div></div>
+    </div>
+    <div class="case-body">
+      <h5>Фабула</h5>
+      <p>Света заявляет, что легко «отобьёт» женатого коллегу Дмитрия, и начинает охоту. Он остаётся вежлив, но недосягаем. В финале выясняется: Оля, которой Света всё рассказывала, — и есть жена Дмитрия, спокойно наблюдавшая за её попытками.</p>
+      <h5>Психология героев</h5>
+      <p><b>Света — нарциссическая подпитка через завоевание.</b> Её мотив не любовь, а самооценка: «как это будоражит… весь мир у твоих ног». Обесценивание чужой семьи («все семьи распадаются») — рационализация, снимающая вину.</p>
+      <p><b>Дмитрий</b> — пример прочных внутренних границ. <b>Оля</b> — наблюдатель с устойчивой самооценкой; в финале Света ощущает не злость, а <i>зависть к надёжности</i> чужих отношений.</p>
+      <h5>Динамика и защиты</h5>
+      <div class="tags">
+        <span class="tag warn">Поиск внешнего подтверждения</span>
+        <span class="tag warn">Обесценивание / рационализация</span>
+        <span class="tag good">Непоколебимые границы</span>
+        <span class="tag">Зависть к привязанности</span>
+      </div>
+      <h5>Диагноз отношений</h5>
+      <p>История о том, что устойчивая пара неуязвима не из-за «удачи», а из-за зрелости обоих. Светой движет дефицит самоценности, который не закрывается чужим вниманием.</p>
+      <div class="verdict">
+        <span class="ico">🌤️</span>
+        <div class="meter"><i style="width:62%;background:linear-gradient(90deg,#e9b949,#3aa66b)"></i></div>
+        <span class="score">Индекс здоровья 6.2/10</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 7 -->
+  <div class="case reveal">
+    <div class="case-head">
+      <div class="case-no" style="background:linear-gradient(135deg,#1d6e42,#2a9d8f)">7</div>
+      <div><h3>«У Карины будет ребёнок, я ухожу к ней»</h3>
+      <div class="ttl-ru">Наталья (47→50) · бывший муж Пётр · молодой Дмитрий · сын Саша</div></div>
+    </div>
+    <div class="case-body">
+      <h5>Фабула</h5>
+      <p>Пётр уходит к молодой беременной любовнице, забрав машину и квартиру. Наталья не ломается: вкладывается в себя, расцветает, на юбилее появляется с молодым партнёром и принимает предложение — подписав, впрочем, брачный контракт.</p>
+      <h5>Психология героев</h5>
+      <p><b>Наталья — посттравматический рост.</b> Утрату она превращает в точку пересборки идентичности: спорт, забота о себе, новый смысл. Брачный контракт — признак зрелости, а не наивности.</p>
+      <p><b>Пётр</b> демонстрирует нарциссическое «право» забрать имущество и потом не может вынести чужого счастья. <b>Сын Саша</b> транслирует усвоенный двойной стандарт («мы, мужчины, не можем с одной») — рационализация измен, перенятая у отца.</p>
+      <h5>Динамика и защиты</h5>
+      <div class="tags">
+        <span class="tag good">Посттравматический рост</span>
+        <span class="tag good">Автономия и самоценность</span>
+        <span class="tag warn">Двойные стандарты (gender)</span>
+        <span class="tag">Зависть окружения</span>
+      </div>
+      <h5>Диагноз отношений</h5>
+      <p>Здоровый сценарий «жизни после»: героиня отказывается быть жертвой возраста и обстоятельств. Осуждение окружающих — проекция их собственных страхов и зависти.</p>
+      <div class="verdict">
+        <span class="ico">☀️</span>
+        <div class="meter"><i style="width:82%;background:linear-gradient(90deg,#3aa66b,#2a9d8f)"></i></div>
+        <span class="score">Индекс здоровья 8.2/10</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 8 -->
+  <div class="case reveal">
+    <div class="case-head">
+      <div class="case-no" style="background:linear-gradient(135deg,#1d6e42,#2a9d8f)">8</div>
+      <div><h3>«На питание и коммуналку мы скидываемся…»</h3>
+      <div class="ttl-ru">Таня · муж Павел · свекровь · дочь Ира</div></div>
+    </div>
+    <div class="case-body">
+      <h5>Фабула</h5>
+      <p>Павел требует, чтобы Таня его кормила, но сам вкладывается всё меньше и хочет продать её личную квартиру ради общей. Таня отвечает поведенческими границами — готовит ровно на вложенную мужем сумму. В итоге — развод и выселение через смену замка.</p>
+      <h5>Психология героев</h5>
+      <p><b>Павел — финансовое насилие + газлайтинг.</b> Формула «твои деньги — наши, мои деньги — мои» обнажает асимметрию власти. Он переписывает реальность, чтобы Таня чувствовала себя «меркантильной».</p>
+      <p><b>Свекровь — триангуляция:</b> подключается, чтобы усилить давление на невестку. <b>Таня</b> сохраняет ясность и достоинство, защищая будущее дочери (квартира как «гарант»).</p>
+      <h5>Динамика и защиты</h5>
+      <div class="tags">
+        <span class="tag warn">Финансовое насилие</span>
+        <span class="tag warn">Газлайтинг</span>
+        <span class="tag warn">Триангуляция свекрови</span>
+        <span class="tag good">Поведенческие границы</span>
+        <span class="tag good">Самозащита</span>
+      </div>
+      <h5>Диагноз отношений</h5>
+      <p>Брак как арена борьбы за ресурс. Таня не вступает в скандал, а действует — её спокойная твёрдость лишает манипуляцию топлива. Здоровый выход из токсичной системы.</p>
+      <div class="verdict">
+        <span class="ico">☀️</span>
+        <div class="meter"><i style="width:84%;background:linear-gradient(90deg,#3aa66b,#2a9d8f)"></i></div>
+        <span class="score">Индекс здоровья 8.4/10</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 9 -->
+  <div class="case reveal">
+    <div class="case-head">
+      <div class="case-no" style="background:linear-gradient(135deg,#3a2f63,#6c5ce7)">9</div>
+      <div><h3>«Так это же мама»</h3>
+      <div class="ttl-ru">Юля · муж Илья · свекровь Иветта Павловна</div></div>
+    </div>
+    <div class="case-body">
+      <h5>Фабула</h5>
+      <p>Юля узнаёт о тайном кредите, который муж взял на прихоти своей матери. Свекровь требовательна, ревнует сына к невестке и при известии о беременности давит на аборт. Юля уходит, тайно сохраняет ребёнка и через год строит свою жизнь.</p>
+      <h5>Психология героев</h5>
+      <p><b>Илья — несепарированный «маменькин сын».</b> Между ним и матерью — эмоциональное слияние (энмешмент): он обслуживает её, жертвуя собственной семьёй («это же мама… как можно!»).</p>
+      <p><b>Иветта Павловна — нарциссическая мать.</b> Требовательность, обесценивание, ревность, «я мать — я знаю» — и трансгенерационный след (муж «сгорел» под её требованиями). <b>Соседка-врач</b> — фигура поддержки, дающая Юле «разрешение» уйти.</p>
+      <h5>Динамика и защиты</h5>
+      <div class="tags">
+        <span class="tag warn">Эмоциональный инцест / энмешмент</span>
+        <span class="tag warn">Нарциссическая мать</span>
+        <span class="tag warn">Финансовая манипуляция</span>
+        <span class="tag good">Выход из токсичной системы</span>
+      </div>
+      <h5>Диагноз отношений</h5>
+      <p>Классический треугольник «мать — сын — жена», где жена обречена проигрывать, пока сын не сепарирован. Юля выбирает себя и ребёнка — единственно функциональное решение.</p>
+      <div class="verdict">
+        <span class="ico">⛅</span>
+        <div class="meter"><i style="width:75%;background:linear-gradient(90deg,#e9b949,#3aa66b)"></i></div>
+        <span class="score">Индекс здоровья 7.5/10</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 10 -->
+  <div class="case reveal">
+    <div class="case-head">
+      <div class="case-no" style="background:linear-gradient(135deg,#1d6e42,#2a9d8f)">10</div>
+      <div><h3>«Я не смогу без вас жить»</h3>
+      <div class="ttl-ru">Ира · муж Слава · сын Илюша (12)</div></div>
+    </div>
+    <div class="case-body">
+      <h5>Фабула</h5>
+      <p>Слава уходит к другой женщине, оставив записку, — после двух лет тайных отношений. Сын тяжело переживает отвержение. Через полгода Слава возвращается с мольбами. Ира прощает его — но воссоединяться отказывается.</p>
+      <h5>Психология героев</h5>
+      <p><b>Слава — избегающее поведение и трусость.</b> Уход «запиской», без разговора, — бегство от вины и эмоций. <b>Илюша</b> демонстрирует детскую травму отвержения: самообвинение («может, я надоел?»), гнев, печаль — типичная реакция ребёнка на развод.</p>
+      <p><b>Ира</b> проходит путь от боли к зрелому решению: <i>«Я простила тебя, но жить с тобой мы не будем»</i>. Это ключевое психологическое различение — <b>прощение ≠ примирение</b>.</p>
+      <h5>Динамика и защиты</h5>
+      <div class="tags">
+        <span class="tag warn">Предательство и абандон</span>
+        <span class="tag warn">Избегание (уход «запиской»)</span>
+        <span class="tag">Детская травма отвержения</span>
+        <span class="tag good">Прощение без примирения</span>
+      </div>
+      <h5>Диагноз отношений</h5>
+      <p>Здоровое завершение: Ира отпускает обиду (ради себя), но не пускает обратно того, кто разрушил доверие. Граница защищает и её, и сына от повторной травмы.</p>
+      <div class="verdict">
+        <span class="ico">☀️</span>
+        <div class="meter"><i style="width:81%;background:linear-gradient(90deg,#3aa66b,#2a9d8f)"></i></div>
+        <span class="score">Индекс здоровья 8.1/10</span>
+      </div>
+    </div>
+  </div>
+
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ===================== MECHANISMS ===================== -->
+<section id="mech" class="reveal">
+  <div class="wrap">
+    <span class="sec-tag">Механизмы защиты</span>
+    <h2 class="sec-title serif">Психологические защиты, работающие в сборнике</h2>
+    <p class="sec-sub">Герои справляются с тревогой и виной с помощью бессознательных защит. Узнать их — значит понять, почему люди годами не видят очевидного.</p>
+
+    <div class="grid g3" style="margin-top:24px">
+      <div class="mech"><div class="mh"><span class="mi">🙈</span><h4>Отрицание</h4></div><p>Отказ признавать реальность угрозы.</p><div class="where">Евгения (Р2), Вера в начале (Р5)</div></div>
+      <div class="mech"><div class="mh"><span class="mi">🪞</span><h4>Проекция</h4></div><p>Перенос своих чувств на другого.</p><div class="where">Вера → Алина (Р5); Николай → «твои гены» (Р2)</div></div>
+      <div class="mech"><div class="mh"><span class="mi">🧩</span><h4>Рационализация</h4></div><p>Логичное оправдание неприглядного.</p><div class="where">«мы, мужчины, такие» (Р7); «все семьи распадаются» (Р6)</div></div>
+      <div class="mech"><div class="mh"><span class="mi">🚪</span><h4>Избегание</h4></div><p>Бегство от конфликта и эмоций.</p><div class="where">Слава уходит запиской (Р10); Леня (Р4)</div></div>
+      <div class="mech"><div class="mh"><span class="mi">⚫⚪</span><h4>Расщепление</h4></div><p>Деление мира на «хороших» и «плохих».</p><div class="where">«правильные / неправильные» внуки (Р3)</div></div>
+      <div class="mech"><div class="mh"><span class="mi">💢</span><h4>Смещение</h4></div><p>Перенос агрессии на более слабого.</p><div class="where">Агрессия отца на детях (Р2)</div></div>
+      <div class="mech"><div class="mh"><span class="mi">🥀</span><h4>Обесценивание</h4></div><p>Принижение ценности другого.</p><div class="where">«жадная» (Р4); «меркантильная» (Р8); «святой человек» о матери (Р9)</div></div>
+      <div class="mech"><div class="mh"><span class="mi">😇</span><h4>Идеализация</h4></div><p>Возведение фигуры в культ.</p><div class="where">Илья о матери (Р9); Евгения о муже (Р2)</div></div>
+      <div class="mech"><div class="mh"><span class="mi">🎭</span><h4>Манипуляция виной</h4></div><p>«Родная кровь», слёзы как рычаг.</p><div class="where">Милана и свекровь (Р4); Иветта (Р9)</div></div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ===================== CONCLUSION ===================== -->
+<section id="concl" class="reveal">
+  <div class="wrap">
+    <span class="sec-tag">Выводы психолога</span>
+    <h2 class="sec-title serif">Что объединяет все десять историй</h2>
+
+    <div class="concl" style="margin-top:24px">
+      <h3>🧭 Пять ключевых наблюдений</h3>
+      <ul>
+        <li><span class="n">1</span><div><b>Граница — главный герой сборника.</b> Здоровье отношений измеряется не любовью, а способностью говорить «нет» без вины и слышать «нет» без агрессии.</div></li>
+        <li><span class="n">2</span><div><b>Токсичность чаще приходит из родительской семьи.</b> Свекрови и матери (Р4, Р8, Р9) и отцы (Р2, Р7) — частый источник давления. Непройденная сепарация взрослых детей разрушает их браки.</div></li>
+        <li><span class="n">3</span><div><b>Манипуляция питается чувством долга.</b> «Родная кровь», «это же мама», «ты обязана» — все рычаги апеллируют к вине. Лишённая вины, манипуляция бессильна.</div></li>
+        <li><span class="n">4</span><div><b>Сильные финалы — это выбор, а не везение.</b> Героини, которые исцеляются (Р5, Р7, Р8, Р9, Р10), активно действуют: ставят границу, уходят, переоценивают. Пассивное ожидание спасает только там, где есть случай (Р1) или закон (Р2, Р3).</div></li>
+        <li><span class="n">5</span><div><b>Прощение ≠ примирение.</b> Самый зрелый урок сборника (Р10): можно отпустить обиду ради себя и при этом не возвращать в свою жизнь того, кто разрушил доверие.</div></li>
+      </ul>
+    </div>
+
+    <div class="disc" style="margin-top:22px">
+      <span class="ico">📌</span>
+      <div><b>Важно.</b> Это литературно-психологический разбор художественных рассказов, а не клиническая диагностика реальных людей. Психологические термины (нарциссизм, созависимость, газлайтинг) использованы как описательные модели поведения персонажей. При похожих ситуациях в жизни обратитесь к специалисту. Телефон доверия в РФ: <b>8-800-2000-122</b>.</div>
+    </div>
+
+    <div class="pill-row" style="margin-top:22px">
+      <span class="pill">🧠 Психологические границы</span>
+      <span class="pill">🔗 Созависимость</span>
+      <span class="pill">🪞 Нарциссизм</span>
+      <span class="pill">🎭 Треугольник Карпмана</span>
+      <span class="pill">🌱 Посттравматический рост</span>
+      <span class="pill">🕊️ Прощение без примирения</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Психологический анализ сборника «Семейные драмы»</b></p>
+    <p style="margin-top:6px">10 рассказов · 8 сквозных тем · 9 защитных механизмов · подготовлено как визуальный отчёт</p>
+  </div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // Animate bar fills when visible
+  const bio = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const f = e.target; const w = f.getAttribute('data-w');
+        f.style.transition='width 1.1s cubic-bezier(.2,.7,.3,1)';
+        f.style.width='0%';
+        requestAnimationFrame(()=>{ requestAnimationFrame(()=>{ f.style.width = w+'%'; }); });
+        bio.unobserve(f);
+      }
+    });
+  },{threshold:.4});
+  document.querySelectorAll('.fill').forEach(f=>{ f.style.width=f.getAttribute('data-w')+'%'; bio.observe(f); });
+
+  // Active nav highlight
+  const links = [...document.querySelectorAll('nav.toc a')];
+  const secs = links.map(a=>document.querySelector(a.getAttribute('href')));
+  const nio = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        links.forEach(l=>l.style.color='');
+        const a = links.find(l=>l.getAttribute('href')==='#'+e.target.id);
+        if(a){ a.style.color='var(--violet)'; a.style.background='var(--soft)'; }
+        links.filter(l=>l!==a).forEach(l=>l.style.background='');
+      }
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(s=>{ if(s) nio.observe(s); });
+</script>
+</body>
+</html>
